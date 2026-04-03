@@ -1,0 +1,28 @@
+[project]
+name = "vista3d-mlx"
+version = "0.1.0"
+description = "VISTA3D (NVIDIA) on Apple Silicon via MLX — automatic + interactive 3D CT segmentation"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "mlx>=0.31",
+    "numpy",
+    "nibabel",
+    "scipy",
+    "safetensors",
+    "huggingface-hub",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "torch", "monai"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vista3d_mlx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
